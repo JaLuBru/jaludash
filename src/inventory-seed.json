@@ -91,7 +91,7 @@
       "type": "Proxmox LXC",
       "host": "optipi",
       "proxmoxId": 100,
-      "ip": "192.168.0.16",
+      "ip": "192.168.0.193",
       "importance": "medium",
       "purpose": "Plex Media Server",
       "services": [
@@ -128,19 +128,6 @@
       ]
     },
     {
-      "id": "homeassistant-vm",
-      "name": "Home Assistant",
-      "type": "Proxmox VM",
-      "host": "optipi",
-      "proxmoxId": 104,
-      "ip": "192.168.0.193",
-      "importance": "critical",
-      "purpose": "Home Assistant OS appliance",
-      "services": [
-        "homeassistant"
-      ]
-    },
-    {
       "id": "win11-vm",
       "name": "Win11",
       "type": "Proxmox VM",
@@ -154,24 +141,6 @@
   ],
   "serviceGroups": [
     {
-      "id": "homeassistant-stack",
-      "name": "Home Assistant",
-      "host": "homeassistant-vm",
-      "category": "home",
-      "importance": "critical",
-      "purpose": "Home automation, running as its own HA OS VM (not Docker).",
-      "services": [
-        {
-          "id": "homeassistant",
-          "name": "Home Assistant",
-          "status": "documented",
-          "importance": "critical",
-          "url": "http://192.168.0.193:8123/",
-          "checkUrl": "http://192.168.0.193:8123/"
-        }
-      ]
-    },
-    {
       "id": "plex-stack",
       "name": "Plex Media Server",
       "host": "plex-lxc",
@@ -184,8 +153,8 @@
           "name": "Plex",
           "status": "documented",
           "importance": "medium",
-          "url": "http://192.168.0.16:32400/web",
-          "checkUrl": "http://192.168.0.16:32400/identity"
+          "url": "http://192.168.0.193:32400/web",
+          "checkUrl": "http://192.168.0.193:32400/identity"
         }
       ]
     },
